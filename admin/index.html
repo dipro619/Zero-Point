@@ -29,6 +29,24 @@ dialog{border:0;border-radius:16px;width:min(420px,94vw);padding:22px}dialog::ba
 .bars{display:flex;gap:8px;align-items:flex-end;height:130px}.bars span{flex:1;text-align:center;font-size:12px}.bars i{display:block;background:var(--gold);min-height:2px;border-radius:4px}
 fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 12px}#prev img,#prev video{width:80px;height:80px;object-fit:cover;border-radius:8px}
 input[type=checkbox]{width:auto}
+/* Mobile */
+#app{grid-template-columns:210px minmax(0,1fr)}
+img,video{max-width:100%}td{overflow-wrap:anywhere}
+@media(max-width:800px){
+  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+  nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:6px;padding:10px;overflow:visible}
+  nav button{width:auto;flex:1 0 30%;margin:0;text-align:center;padding:9px 6px;font-size:14px}
+  main{padding:12px}h1{font-size:1.4rem;margin:6px 0 12px}
+  input,select,textarea{font-size:16px}
+  .split{grid-template-columns:minmax(0,1fr)}iframe{height:60vh}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .grid.wide{grid-template-columns:minmax(0,1fr)}
+  .card{padding:12px;min-width:0}.thumb{height:130px}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{border-bottom:2px solid var(--line);padding:8px 0}td{border:0;padding:3px 0}
+  dialog{width:96vw;max-height:90vh;padding:14px}fieldset{min-width:0}
+  #pfile{max-width:100%}
+}
 </style>
 </head>
 <body>
