@@ -1,0 +1,128 @@
+{
+  "users": [],
+  "pages": {
+    "index.html": {
+      "pageTitle": "Zero Point - Home",
+      "sections": {
+        "hero": {
+          "heading": "Redefine Your Everyday Streetwear",
+          "subheading": "Fresh drops, oversized fits, and urban essentials.",
+          "ctaText": "Shop Now",
+          "ctaLink": "/shop.html",
+          "image": "oversized.webp",
+          "visible": true
+        },
+        "featured": {
+          "heading": "Trending Now",
+          "subheading": "Curated picks from our top sellers",
+          "visible": true
+        },
+        "banner": {
+          "heading": "New Season Collection",
+          "subheading": "Limited pieces available now",
+          "ctaText": "Explore New",
+          "ctaLink": "/new.html",
+          "image": "Hoodie.jpg",
+          "visible": true
+        }
+      }
+    },
+    "shop.html": {
+      "pageTitle": "Zero Point - Shop",
+      "sections": {
+        "header": {
+          "heading": "All Products",
+          "subheading": "Browse jackets, hoodies, sneakers, and accessories",
+          "visible": true
+        }
+      }
+    },
+    "new.html": {
+      "pageTitle": "Zero Point - New Arrivals",
+      "sections": {
+        "header": {
+          "heading": "New Arrivals",
+          "subheading": "Just landed in store",
+          "visible": true
+        }
+      }
+    },
+    "contact.html": {
+      "pageTitle": "Zero Point - Contact",
+      "sections": {
+        "contactInfo": {
+          "heading": "Get In Touch",
+          "subheading": "Questions about orders, sizing, or your account?",
+          "email": "support@zeropoint.local",
+          "phone": "+880 1700-000000",
+          "address": "Dhaka & Manikganj, Bangladesh",
+          "visible": true
+        }
+      }
+    },
+    "orders.html": {
+      "pageTitle": "Zero Point - Orders",
+      "sections": {
+        "header": {
+          "heading": "My Orders",
+          "subheading": "Track your recent purchases",
+          "visible": true
+        }
+      }
+    },
+    "wishlist.html": {
+      "pageTitle": "Zero Point - Wishlist",
+      "sections": {
+        "header": {
+          "heading": "Saved Wishlist",
+          "subheading": "Your favorite items for later",
+          "visible": true
+        }
+      }
+    }
+  },
+  "products": [
+    {
+      "id": "p-1",
+      "title": "Oversized Street Tee",
+      "price": 1450,
+      "category": "new",
+      "image": "oversized.webp",
+      "sellerId": "u-seller-1",
+      "sellerName": "Style Seller",
+      "stock": 25
+    },
+    {
+      "id": "p-2",
+      "title": "Classic Denim Jacket",
+      "price": 3200,
+      "category": "shop",
+      "image": "denim.jpg",
+      "sellerId": "u-seller-1",
+      "sellerName": "Style Seller",
+      "stock": 15
+    },
+    {
+      "id": "p-3",
+      "title": "Urban Explorer Hoodie",
+      "price": 2650,
+      "category": "new",
+      "image": "Hoodie.jpg",
+      "sellerId": "u-seller-1",
+      "sellerName": "Style Seller",
+      "stock": 20
+    },
+    {
+      "id": "p-4",
+      "title": "Runner Sneakers",
+      "price": 3800,
+      "category": "shop",
+      "image": "sneakers.jpg",
+      "sellerId": "u-seller-1",
+      "sellerName": "Style Seller",
+      "stock": 12
+    }
+  ],
+  "orders": [],
+  "wishlists": {}
+}

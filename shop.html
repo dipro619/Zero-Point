@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#15130f">
+  <title>ZERO POINT · Shop</title>
+  <!-- Font Awesome 6 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="close-drawer" id="closeDrawer"><i class="fas fa-times"></i></div>
+    <a href="index.html">Home</a>
+    <a href="shop.html" class="active">Shop</a>
+    <a href="new.html">New Arrivals</a>
+    <a href="orders.html">Orders</a>
+    <a href="#cart" class="drawer-cart">Cart</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- MOBILE FILTER DRAWER -->
+  <div class="mobile-filter-drawer" id="mobileFilterDrawer">
+    <div class="mobile-filter-header">
+      <h3>Filters</h3>
+      <i class="fas fa-times" id="closeMobileFilter" style="font-size: 1.5rem; cursor: pointer;"></i>
+    </div>
+    <div class="filter-section">
+      <h4>Category <i class="fas fa-chevron-down"></i></h4>
+      <div class="filter-options" id="mobileCategoryFilters">
+        <label><input type="checkbox" value="Hoodie"> Hoodies</label>
+        <label><input type="checkbox" value="Pants"> Pants</label>
+        <label><input type="checkbox" value="T-shirt"> T-Shirts</label>
+        <label><input type="checkbox" value="Jacket"> Jackets</label>
+        <label><input type="checkbox" value="Accessories"> Accessories</label>
+        <label><input type="checkbox" value="Shoes"> Shoes</label>
+      </div>
+    </div>
+    <div class="filter-section">
+      <h4>Price Range</h4>
+      <div class="price-inputs">
+        <input type="number" id="mobileMinPrice" placeholder="Min" value="0">
+        <span>-</span>
+        <input type="number" id="mobileMaxPrice" placeholder="Max" value="1000">
+      </div>
+    </div>
+    <button class="apply-filters" id="applyMobileFilters">Apply Filters</button>
+    <button class="clear-filters" id="clearMobileFilters">Clear All</button>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky-header">
+    <div class="container header-inner">
+      <div class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></div>
+      <div class="logo" onclick="navigateTo('index.html')">ZERO<span>POINT</span></div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html" class="active">Shop</a>
+        <a href="new.html">New</a>
+        <a href="orders.html">Orders</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-icons">
+        <i class="fas fa-search"></i>
+        <i class="far fa-heart" onclick="navigateTo('wishlist.html')"></i>
+        <i class="fas fa-shopping-bag cart-count" id="cartIcon" data-count="0"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <div class="container">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1>Shop All</h1>
+        <p>Premium streetwear for the modern edge</p>
+      </div>
+
+      <!-- Shop Wrapper -->
+      <div class="shop-wrapper">
+        <!-- Desktop Filter Sidebar -->
+        <div class="filter-sidebar">
+          <h3 style="margin-bottom: 24px;">Filters</h3>
+          <div class="filter-section">
+            <h4>Category</h4>
+            <div class="filter-options" id="desktopCategoryFilters">
+              <label><input type="checkbox" value="Hoodie"> Hoodies</label>
+              <label><input type="checkbox" value="Pants"> Pants</label>
+              <label><input type="checkbox" value="T-shirt"> T-Shirts</label>
+              <label><input type="checkbox" value="Jacket"> Jackets</label>
+              <label><input type="checkbox" value="Accessories"> Accessories</label>
+              <label><input type="checkbox" value="Shoes"> Shoes</label>
+            </div>
+          </div>
+          <div class="filter-section">
+            <h4>Price Range</h4>
+            <div class="price-inputs">
+              <input type="number" id="desktopMinPrice" placeholder="Min" value="0">
+              <span>-</span>
+              <input type="number" id="desktopMaxPrice" placeholder="Max" value="1000">
+            </div>
+          </div>
+          <button class="apply-filters" id="applyDesktopFilters">Apply Filters</button>
+          <button class="clear-filters" id="clearDesktopFilters">Clear All</button>
+        </div>
+
+        <!-- Shop Content -->
+        <div class="shop-content">
+          <!-- Shop Header -->
+          <div class="shop-header">
+            <div class="results-count" id="resultsCount">Showing 1-12 of 20 products</div>
+            <div style="display: flex; gap: 12px;">
+              <button class="mobile-filter-btn" id="mobileFilterBtn">
+                <i class="fas fa-sliders-h"></i> Filters
+              </button>
+              <select class="sort-select" id="sortSelect">
+                <option value="default">Sort by: Default</option>
+                <option value="low-high">Price: Low to High</option>
+                <option value="high-low">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Active Filters -->
+          <div class="active-filters" id="activeFilters"></div>
+
+          <!-- Products Grid -->
+          <div class="product-grid" id="productGrid"></div>
+
+          <!-- Pagination -->
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </div>
+
+      <!-- Cart Preview -->
+      <div class="cart-preview" id="cartPreview">
+        <h3 style="margin-bottom: 16px;">Your Cart <span id="cartCount">0</span></h3>
+        <div id="cartItems"></div>
+        <div style="display: flex; justify-content: space-between; margin: 16px 0;">
+          <strong>Total:</strong>
+          <strong>$<span id="cartTotal">0.00</span></strong>
+        </div>
+        <button class="apply-filters" style="width: auto; padding: 12px 32px;" id="checkoutBtn">Checkout</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <h4>ZERO POINT</h4>
+          <p>Minimal. Bold. Confident. Premium streetwear for the modern edge. Est. 2026</p>
+          <div class="social-links">
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-tiktok"></i>
+            <i class="fab fa-youtube"></i>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="new.html">New Arrivals</a></li>
+            <li><a href="shop.html?show=best">Best Sellers</a></li>
+            <li><a href="shop.html?show=limited">Limited Edition</a></li>
+            <li><a href="shop.html?show=sale">Sale</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="size-guide.html">Size Guide</a></li>
+            <li><a href="shipping.html">Shipping Info</a></li>
+            <li><a href="returns.html">Returns</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Follow</h4>
+          <ul>
+            <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+            <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+            <li><a href="#"><i class="fab fa-tiktok"></i> TikTok</a></li>
+            <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+            <li><a href="#"><i class="fab fa-pinterest"></i> Pinterest</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 ZERO POINT. All rights reserved.</p>
+        <p><a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Service</a> | <a href="privacy.html">Cookie Settings</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <script src="catalog.js"></script>
+  <script src="main.js"></script>
+  <script src="auth.js"></script>
+  <script src="cms-client.js"></script>
+</body>
+</html>
